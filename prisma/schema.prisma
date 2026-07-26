@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id String @id @default(cuid())
+  clerkId String @unique
+  username String @unique
+  email String @unique
+  role UserRole @default(USER)
+
+  firstName String?
+  lastName String?
+  imageUrl String?
+
+  problems Problem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model Problem {
+  id String @id @default(cuid())
+  // basic info
+  title String
+  description String
+  difficulty Difficulty
+  tags String[]
+  examples Json
+  constraints String
+  hints String?
+  editorial String?
+
+  testCases Json
+  codeSnippets Json
+  referenceSolutions Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+// here userId -> id of the admin who created problem
+// user User @relatn()  -> userId is linked to the id field of the User model.
+// fields: [userId] → The foreign key in the current model is userId.
+// references: [id] → It points to the id field of the User model.
+// onDelete: Cascade → If a user is deleted, all related records (e.g., problems created by that user) are automatically deleted by the database.
