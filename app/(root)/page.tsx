@@ -329,35 +329,38 @@ Add env vars from there
 Step 7: create layout file for auth folder
 update root page
 
-Chapter 4: User onboarding with prisma
+# Chapter 4: User onboarding with prisma
 Saving user data into db, by creating user model and server action to save user into db whenevr user redirect to homepage
 
-Step 7: Create user model in schema
+Step 8: Create user model in schema
 
-Step 7: Create server action to save user to db as models/auth/actions/index.ts file
+Step 9: Create server action to save user to db as models/auth/actions/index.ts file
 inside server actn, we use currentUser fn to get curr user and upsert fn to create a user once and use that when it login again
 create these fn : onBoardUser, currentUserRole
 And use fn made inside actn in page
 
-Chapter 5: Creating Ui of navbar
-Step : Create (root) and add root page.tsx inside that
-Step : Now create a layout file and create ui
-Step : Create home/components/navbar.tsx file for navbar
+# Chapter 5: Creating Ui of navbar
 
-Step : Now to create any user as Admin -> go to prisma studio -> change role to admin -> then save changes -> user become admin
+Step 10: Create (root) and add root page.tsx inside that
 
-Step : Now to add mode functionality -> go to shadcn -> search dar mode -> install theme
+Step 11: Now create a layout file and create ui
+
+Step 12: Create home/components/navbar.tsx file for navbar
+
+Step 13: Now to create any user as Admin -> go to prisma studio -> change role to admin -> then save changes -> user become admin
+
+Step 14: Now to add mode functionality -> go to shadcn -> search dar mode -> install theme
 -> then create providers/theme-providers.tsx file & paste copied code
 -> wrap root layout using themeprovider
 
-Step : Create components/mode-toggle.tsx to add toogle btn by cpy-pasting code
+Step 15: Create components/mode-toggle.tsx to add toogle btn by cpy-pasting code
 install lucide-react
 
 
-Chapter 6: Judge-0 setup: setup locally or cloud integratn with rapidapi
+# Chapter 6: Judge-0 setup: setup locally or cloud integratn with rapidapi
 Judge 0 provides a isolated sandbox env to execute or run code 
 
-Chapter 7: Create problem -> Defining prisma schema & linking with admin user
+# Chapter 7: Create problem -> Defining prisma schema & linking with admin user
 
 # Flow of Problem Creatn
 Let say:
@@ -367,18 +370,19 @@ Also let say platform support  -> js, java, c++  --> then it will have starter c
 
 IF user is fetching problem  --> then it will see only problem and starter code
 
-Step : Create Problem model in schema file
+Step 16: Create Problem model in schema file
 
-Chapter 7: Creating Backend routes
-Step : Create api/create-problem/route.ts to create api route
+# Chapter 7: Creating Backend routes
 
-Step : Create lib/judge0.ts file to get judge0 languages and their id
+Step 17: Create api/create-problem/route.ts to create api route
+
+Step 18: Create lib/judge0.ts file to get judge0 languages and their id
 npm install axios -> to create
 
 # Search judge0 docs about post batch submissns
 -> While woring with judge0, we need : source_code(referenceSoln), lang_id, stdin(input of tescase), expected_output(output of testcase)
 
-Step : Create a fn to submit all testcases in batch
+Step 19: Create a fn to submit all testcases in batch
 Also fn to poll testcases
 
 
@@ -386,59 +390,113 @@ tokens goes to GET submisn batch route -> And we keep on hitting till all our ex
 Status id : 1(in queue), 2(processing), 3(accepted), 4(wrong ans),...14
 
 
-Chapter 8: Role based access and ui for problem creatn form with sample problems
+# Chapter 8: Role based access and ui for problem creatn form with sample problems
 Step : Create create-problem page for only admins
 
-Step : Create modules/problems/components/create-problem-form/index.ts to mae a problem creating form
+Step 20: Create modules/problems/components/create-problem-form/index.ts to mae a problem creating form
 
-Step : Create modules/problems/components/create-problem-form/form-header.tsx file to create form header component which will contain all header imp fields
+Step 21: Create modules/problems/components/create-problem-form/form-header.tsx file to create form header component which will contain all header imp fields
 
-Step : Create a hook for using create problem as hook/use-create-problem.ts 
+Step 22: Create a hook for using create problem as hook/use-create-problem.ts 
 npm i react-hook-form
 npm i @hookform/resolvers
 npm i zod -> to make schema, we use zod
 
-Step : Create a problem resolver schema to be used in use-create-problem hook as modules/problems/schema/index.ts using zod
+Step 23: Create a problem resolver schema to be used in use-create-problem hook as modules/problems/schema/index.ts using zod
 
-Step : Create modules/problems/constants/sample-problems.ts file which contains sample problem and use them in use-create-problem hook
+Step 24: Create modules/problems/constants/sample-problems.ts file which contains sample problem and use them in use-create-problem hook
 
-Step : Create another component which allow to add basic info as modules/problems/components/create-problem-form/basic-info-section.tsx 
+Step 25: Create another component which allow to add basic info as modules/problems/components/create-problem-form/basic-info-section.tsx 
 
-Step : Create another component which contains tags info and allow to add tags as modules/problems/components/create-problem-form/tags-section.tsx 
+Step 26: Create another component which contains tags info and allow to add tags as modules/problems/components/create-problem-form/tags-section.tsx 
 
-Step : Create component which allow to add multiple testcases  as modules/problems/components/create-problem-form/test-cases-section.tsx 
+Step 27: Create component which allow to add multiple testcases  as modules/problems/components/create-problem-form/test-cases-section.tsx 
 
-Step : Create another component create-problem-form/language-section.tsx which will contains info about lang or allow to add diff lang
+Step 28: Create another component create-problem-form/language-section.tsx which will contains info about lang or allow to add diff lang
 
-Step : Now to add editor, we install this:
+Step 29: Now to add editor, we install this:
 npm i @monaco-editor/react
 And create a component as create-problem-form/code-editor.tsx file
 
-Step : Create additional info section as create-problem-form/additional-info-section.tsx
+Step 30: Create additional info section as create-problem-form/additional-info-section.tsx
 
-Step : In create problem form fn, at last make a submit btn which contains a submit fn which need to be made there
+Step 31: In create problem form fn, at last make a submit btn which contains a submit fn which need to be made there
 
-CHapter 9:
+# CHapter 9: Problem Route Page: Fetching all problems with Table ui, filters & search
 
-Step : Create problem page inside (root)/problem to show all problems created by admin
+Step 32: Create problem page inside (root)/problem to show all problems created by admin
 
-Step : Create a action as modules/problems/actions/index.ts to get all the problems of specific admin
+Step 33: Create a action as modules/problems/actions/index.ts to get all the problems of specific admin
 
-Step : Now create a component which contains problem table as: modules/problems/component/problem-table.tsx 
+Step 34: Now create a component which contains problem table as: modules/problems/component/problem-table.tsx 
 
-Step : Also create a component problem header which contains problem playlist as : modules/problems/component/problems-headers.tsx 
+Step 35: Also create a component problem header which contains problem playlist as : modules/problems/component/problems-headers.tsx 
 
-Step : Now create a hook which will contains all the filter for problem page as : modules/problems/hook/use-problem-filters.ts 
+Step 36: Now create a hook which will contains all the filter for problem page as : modules/problems/hook/use-problem-filters.ts 
 
-Step : Also create a component to show all the filters as : modules/problems/components/problem-filters.tsx 
+Step 37: Also create a component to show all the filters as : modules/problems/components/problem-filters.tsx 
 
-Step : Also create a const vals file which contains constant files as : modules/problems/constants/index.ts 
+Step 38: Also create a const vals file which contains constant files as : modules/problems/constants/index.ts 
 
-Step : Create another hoo which will contains detaols about pagination or pages to be displayed on as: modules/problems/hoo/use-pagination.ts 
+Step 39: Create another hoo which will contains detaols about pagination or pages to be displayed on as: modules/problems/hoo/use-pagination.ts 
 
-Step : Create two components, one which contains problem row and another problem empty as modules/problems/components/problem-row or problem-empty.tsx 
+Step 40: Create two components, one which contains problem row and another problem empty as modules/problems/components/problem-row or problem-empty.tsx 
 
-Step : Create a component to show btn of pagination which will be used in problem table for problem page as: modules -> components/problems-pagination.tsx
+Step 41: Create a component to show btn of pagination which will be used in problem table for problem page as: modules -> components/problems-pagination.tsx
+
+
+# Chapter 10: Problem solving page: Fetch by id with header, left/right sections & full layout
+In this chapter, user will code and submit their problem solution or we create specific problem page where user code and submit its solution and code run there
+
+Step 42: Create specific problem page with id as: app/problem/[id]/page.tsx 
+
+# To create dynamic route fr client compo -> use useParams hook -> A Client Component hook that lets you read a route's dynamic params filled in by the current URL.
+
+Step 43: create a server action inside problem/hook/index.ts to get problem by id
+
+Step 44: Create a hook to use or fetch the problems data as problem/hooks/use-problem.ts 
+
+Step 45: Now to make header of problem id page, Create a component which contain proble header such as title,tags,difficulty for the specific problem or problem by id page as module -> component/problem-header.tsx 
+
+Step 46: Now to create the left side panel of problem id page which contain descriptn such as examples & constraints, create a component as : module -> component/problem-description.tsx 
+
+Step 47: now for problem id page, create a compoent which contains example section for specific lang with input,output & explanatn as: module -> component/example-section.tsx 
+
+Step 48: Now create the constraints section which contains all the contrains for specific problem a/c to id as : modules -> components/constraint-section.tsx to be used in problem-des sectn
+
+# After adding constraints, left -side panel completed & only thing left in this side is to show problem tabs
+
+Step 49: For adding problem tabs inside problem id page after problem descriptn, create a component as: problem-tabs.tsx -> they will contains submission, editorial & hints details
+
+Step 50: Now left side panel is completed, So create the right side panel. IN right side we need submission data, so to grab data create a hook as: modules -> use-editor.ts to be used in code editor panel which allow to set boilerplate code for specific/choosen lang
+
+Step 51: Create code editor panel which shows code editor with specific lang as modules with run and submit btn -> code-editor-panel.tsx 
+
+Step 52: Now to show test cases on problem id page below code editor, create component for that as : modules -> compo/testcases-panel.tsx
+
+-> code editor contains a term names readline(Js) which required by judge0 to accept testcase
+
+
+# Chapter 11: Submissions & TestCases: Prisma Schema for storing execution data
+
+Step 53: Now create problem submission schema(this is overall submisn means they too this much of time, is it accepted or not, etc) and test cases result(this i the detailed breadown of testcase) schema and solved problem schema in schema.prisma file
+Run migrate and generate cmd
+
+# User solves -> Problem -> We get -> Overall Submissn Result with status,time&memory -> But if we want to show individual testcases -> we show it -> And if all testcases accepted -> Mark the Current Problem for currently logged in user as DOne
+
+Step : Create execute code fn to excute the code in index.ts problem actions And also create a get lang name fn to get lang name using id inside lib/judge0
+
+Step : Now implement the onSubmit & onRun fns which will run when we submit or run code on code editor in use-editor file
+
+Step : Now to show execution results in submission results panel, create a execution result component inside module
+
+Step : This execution result component will show 2 another component to show submisn details & testcase table
+
+Step : Now to sync or get the submission data and display on ui, we create a component as submission-history which contain subisn history
+
+Step : To pass submissn history to problem tab, we create another hook as : use-submissn-history.ts
+
+Step : Now to get all submissn of curnt user problem, create a fn to be used in this hook to fetch in index.ts problem actn
 
 
 */

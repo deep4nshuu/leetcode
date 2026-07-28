@@ -10,19 +10,30 @@ export function getJudge0LanguageId(language:string){
     return languageMap[language.toUpperCase() as keyof typeof languageMap] 
 }
 
+export function getLanguageName(languageId: number){
+    const LANGUAGE_NAMES = {
+        74: "TypeScript",
+        63: "JavaScript",
+        71: "Python",
+        62: "Java"
+    }
+
+    return LANGUAGE_NAMES[languageId as keyof typeof LANGUAGE_NAMES] || "Unknown"
+}
+
 
 // create fn to submit all testcases in batch
 export async function submitBatch(submissions:any){
-    const options = {
+    try {
+        const options = {
         method: 'POST',
-        url: 'https://judge0-extra-ce1.p.rapidapi.com/submissions/batch',
+        url: 'https://ce.judge0.com/submissions/batch',
         params: {
             base64_encoded: false
         },
         headers: {
-            'x-rapidapi-key': '95c6d135a2mshe94ab55414a0afdp179c1bjsn654281e6453f',
-            'x-rapidapi-host': 'judge0-extra-ce1.p.rapidapi.com',
-            'Content-Type': 'application/json'
+            Accept: "application/json",
+            "Content-Type": "application/json"
         },
         data: {
             submissions: submissions
@@ -32,24 +43,33 @@ export async function submitBatch(submissions:any){
     const {data} = await axios.request(options)
 
     return data;
+    } catch (error:any) {
+        console.error("Judge0 error:", error.response?.data || error.message);
+        throw error;
+    }
 }
 
 
 // fn to get poll results in batch or toens
-export async function pollBatchResults(tokens:string[]){
+export async function pollBatchResults(
+    tokens: string[],
+    intervalMs = 1000,
+    timeoutMs = 30000
+){
+    const startTime = Date.now();
+
     while(true){
         const options = {
             method: 'GET',
-            url: 'https://judge0-extra-ce1.p.rapidapi.com/submissions/batch',
+            url: 'https://ce.judge0.com/submissions/batch',
             params: {
                 tokens: tokens.join(','),
-                base64_encoded: 'true',
+                base64_encoded: 'false',
                 fields: '*'
             },
             headers: {
-                'x-rapidapi-key': '95c6d135a2mshe94ab55414a0afdp179c1bjsn654281e6453f',
-                'x-rapidapi-host': 'judge0-extra-ce1.p.rapidapi.com',
-                'Content-Type': 'application/json'
+                Accept: "application/json",
+                "Content-Type": "application/json"
             }
         };
 
@@ -62,6 +82,10 @@ export async function pollBatchResults(tokens:string[]){
         );
 
         if(isAllDone) return results;
+
+        if (Date.now() - startTime > timeoutMs) {
+            throw new Error("Polling timed out before all submissions completed.");
+        }
 
         await sleep(1000);
     }

@@ -16,7 +16,7 @@ export async function POST(request: NextRequest){
         // 2. validate user and it's role
 
         if(!user){
-            return NextResponse.json({error:"User not found"});
+            return NextResponse.json({error:"User not found"},{ status: 404 });
         }
 
         if(userRole !== UserRole.ADMIN){
@@ -57,6 +57,7 @@ export async function POST(request: NextRequest){
         // 5. POST and GET request for judge0 submisn and executn
 
         for(const [language, solutionCode] of Object.entries(referenceSolutions)){
+            
             // 1. Get judge0 lang id for current lang -> judge0.ts -> to identify lang, judge0 does it by using lang_id
             const languageId = getJudge0LanguageId(language);
 
