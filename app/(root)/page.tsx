@@ -288,10 +288,21 @@ export default async function Home() {
 
 Lib/utils contains  cn fn which hlp to merge two diff tail css classes into one
 
+This leetcode project have 4 pages:
+1. All problems page -> we can fetch problems from leetcode here
+2. Create problem page(Admin)
+3. Problem with id or specific problem page
+4. Profile page -> We can show heatmap & streaks & badges on this page
+5. We can create about page
+
 
 # Project setup
 
+# Chapter 1: Install nextjs & shadcn
+
 Step1: Installing nextjs and shadcn ui
+
+# Chapter 2: Db setup using prisma
 
 Step 2: Setting up prisma inside app and set up postgres db with docker
 npm i -D prisma -> npm i @prisma -> npx prisma init
@@ -302,7 +313,7 @@ Go to Neon and create project and cpy prisma ur;
 
 2. Using docker compose
 create a docker-compose.yml file inside that we write basic config to tell docer to spin a image or to pull postgree image and spin me a container so that i can use
-5432 ia docer port as it runs in isolated container
+5432 is docker port as it runs in isolated container
 
 now got to package.json and inside script dev add this: 'docker compose up -d &&'  so that whenvr we run npm run dev, it first run docker image and then run app
 
@@ -313,12 +324,14 @@ Step3: Create a test model inside schema -> npx prisma generate -> npx migration
 Step 4: Create db.ts file and setup prisma client(16.10) and 19.42
 If we make a prisma client using older appraoch then whenevr my app reload or hot reload it creates a new prisma client and it creates bunch of client after multiple reload -> So we only need one connectn -> so for that we save connnectn in memory and after reloading we check memory if we have then we use that else we create new -> 21.48
 
+# Chapter 3: Authentication using Clerk
+
 Step 5: Now setup Auth using clerk
 Go to clerk dashboard and create applicatn ->
 npm install @clerk/nextjs
 cpy clerk keys and paste into env
 create root proxy.ts file and add code from site to grant user auth throughout app
-now add cler provider inside layout file
+now add clerk provider inside layout file
 
 Step 6: Create signin page as: app/sign-in/[[...sign-in]]/page.tsx
 and paste code
@@ -334,7 +347,7 @@ Saving user data into db, by creating user model and server action to save user 
 
 Step 8: Create user model in schema
 
-Step 9: Create server action to save user to db as models/auth/actions/index.ts file
+Step 9: Create server action to save user to db as modules/auth/actions/index.ts file
 inside server actn, we use currentUser fn to get curr user and upsert fn to create a user once and use that when it login again
 create these fn : onBoardUser, currentUserRole
 And use fn made inside actn in page
@@ -347,7 +360,7 @@ Step 11: Now create a layout file and create ui
 
 Step 12: Create home/components/navbar.tsx file for navbar
 
-Step 13: Now to create any user as Admin -> go to prisma studio -> change role to admin -> then save changes -> user become admin
+Step 13: Now to create any user as Admin -> go to prisma studio(npx prisma studio) -> change role to admin -> then save changes -> user become admin
 
 Step 14: Now to add mode functionality -> go to shadcn -> search dar mode -> install theme
 -> then create providers/theme-providers.tsx file & paste copied code
@@ -357,7 +370,7 @@ Step 15: Create components/mode-toggle.tsx to add toogle btn by cpy-pasting code
 install lucide-react
 
 
-# Chapter 6: Judge-0 setup: setup locally or cloud integratn with rapidapi
+# Chapter 6: Judge-0 setup: setup locally or cloud integratn with Postman Api network
 Judge 0 provides a isolated sandbox env to execute or run code 
 
 # Chapter 7: Create problem -> Defining prisma schema & linking with admin user
@@ -366,7 +379,10 @@ Judge 0 provides a isolated sandbox env to execute or run code
 Let say:
 Admin want to create a problem --> Problem will have title,desc,testCAses,sample,etc  --> then it goes to backend  --> to make it productn level app  -->  we don't store it directly into db  ->  instead we execute this once using judge0  --> If all test cases pass   --->  We will save to db
 
-Also let say platform support  -> js, java, c++  --> then it will have starter code   -->   reference soln after submitting soln  --> which we will send to judge0 with testcase --> if passed save to db
+Also let say platform support  -> js, java, c++  --> then it will have starter code(codeSnippet)   -->   reference soln after submitting soln  --> which we will send to judge0 with testcase --> if passed save to db
+
+So Flow will be : 
+When we want to create problem -> it will have codeSnippet, examples, referenceSoln, testcase -> so we will send codeSnippet,referenceSoln with testcases in batch -> judge arrange them in queue -> then we make GET req or pollb then start executing -> for every testcase executn -> it will send token -> 
 
 IF user is fetching problem  --> then it will see only problem and starter code
 
@@ -484,19 +500,56 @@ Run migrate and generate cmd
 
 # User solves -> Problem -> We get -> Overall Submissn Result with status,time&memory -> But if we want to show individual testcases -> we show it -> And if all testcases accepted -> Mark the Current Problem for currently logged in user as DOne
 
-Step : Create execute code fn to excute the code in index.ts problem actions And also create a get lang name fn to get lang name using id inside lib/judge0
+Step 54: Create execute code fn to excute the code in index.ts problem actions And also create a get lang name fn to get lang name using id inside lib/judge0
 
-Step : Now implement the onSubmit & onRun fns which will run when we submit or run code on code editor in use-editor file
+Step 55: Now implement the onSubmit & onRun fns which will run when we submit or run code on code editor in use-editor file
 
-Step : Now to show execution results in submission results panel, create a execution result component inside module
+Step 56: Now to show execution results in submission results panel, create a execution result component inside module
 
-Step : This execution result component will show 2 another component to show submisn details & testcase table
+Step 57: This execution result component will show 2 another component to show submisn details & testcase table
 
-Step : Now to sync or get the submission data and display on ui, we create a component as submission-history which contain subisn history
+Step 58: Now to sync or get the submission data and display on ui, we create a component as submission-history which contain subisn history
 
-Step : To pass submissn history to problem tab, we create another hook as : use-submissn-history.ts
+Step 59: To pass submissn history to problem tab, we create another hook as : use-submissn-history.ts
 
-Step : Now to get all submissn of curnt user problem, create a fn to be used in this hook to fetch in index.ts problem actn
+Step 60: Now to get all submissn of curnt user problem, create a fn to be used in this hook to fetch in index.ts problem actn
+
+# Chapter 12 : Prisma Schema & Backend Endpt for creating playlists and adding problems
+
+Step 61: Now create the playlist feature where we can make sheets, playlist,etc. So for that create Playlist schema model
+
+Step 62: Now to create playlist routes, we can create a server actn or route/endpt. So we create a playlist endpt and it contains two route: one for adding problem and creating the playlist
+
+Step 63: So create api/playlist/add-problem/route -> to add problem in playlist & api/playlist/route -> to create playlist which contains 2 request as GET and POST
+
+# Chapter 13: Playlist Management: Create Playlist and Add Problems via modal with proper logic
+
+Step 64: Create playlist folder which contains components as: modules/playlist/component/create-playlist.tsx 
+
+Step 65: Create playlist/hooks/use-playlist-action.ts to create playlist related actn -> which contains handle create playlist fn
+
+Step 66: Now import this hook inside problem table to create add playlist functionality there and when clic on create playlist btn redirect to playlist page , we add field inside problem header as onCreatePlaylist
+
+-> Till now we are able to create playlist successfully, And now we want that whenever we clic on save btn on problem page -> it open another model -> which will fetch existing playlist and current problem -> add that problem in playlist
+
+Step 67: So for that create add playlist components inside playlist component as add-to-playlist.tsx 
+
+Step 68: After creating add to playlist modal, import in problem table & use it in problem table onSave field
+
+# Chapter 14: Profile page ui: fetch user info,submisn,stats & playlists
+
+Step 69: Create profile page as root/profile/page.tsx 
+
+Step 70: For displaying user info, create a component as modules/profile/components/user-info-card.tsx  
+
+Step 71: For showing profile stats, create a component as: profile-stats.tsx 
+
+Step : To show solved problems of user, create solved problem component
+
+Step : Now to show user created playlist, create component as playlist-section.tsx 
+
+We can add heatmap & streaks on profile page
+
 
 
 */
