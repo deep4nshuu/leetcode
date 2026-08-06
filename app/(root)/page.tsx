@@ -382,7 +382,7 @@ Admin want to create a problem --> Problem will have title,desc,testCAses,sample
 Also let say platform support  -> js, java, c++  --> then it will have starter code(codeSnippet)   -->   reference soln after submitting soln  --> which we will send to judge0 with testcase --> if passed save to db
 
 So Flow will be : 
-When we want to create problem -> it will have codeSnippet, examples, referenceSoln, testcase -> so we will send codeSnippet,referenceSoln with testcases in batch -> judge arrange them in queue -> then we make GET req or pollb then start executing -> for every testcase executn -> it will send token -> 
+When we want to create problem -> it will have codeSnippet, examples, referenceSoln, testcase -> so we will send codeSnippet,referenceSoln with testcases in batch -> judge arrange them in queue -> And send tokens in respone -> then we make GET req or pollbatch -> where we send tokens -> then it start executing -> We ask is it done repeatedly by polling -> if all done -> collect stdout -> Compare expected output -> if true -> then create entry in db
 
 IF user is fetching problem  --> then it will see only problem and starter code
 
@@ -401,6 +401,7 @@ npm install axios -> to create
 Step 19: Create a fn to submit all testcases in batch
 Also fn to poll testcases
 
+Polling : GET -> finished? -> No -> sleep(1s) -> GET again -> finished? -> No -> sleep(1s) -> GET again -> finished? -> Yes -> Return
 
 tokens goes to GET submisn batch route -> And we keep on hitting till all our executn completes -> Or we get tokens one by one with status id when we constantly hit route till id is 1/2 -> so with every res tokens we get status id -> If id >3 : something is wrong -> If =< 3 : req processing
 Status id : 1(in queue), 2(processing), 3(accepted), 4(wrong ans),...14
@@ -410,6 +411,9 @@ Status id : 1(in queue), 2(processing), 3(accepted), 4(wrong ans),...14
 Step : Create create-problem page for only admins
 
 Step 20: Create modules/problems/components/create-problem-form/index.ts to mae a problem creating form
+
+Flow of Problem creatn:
+User opens create problm page -> useForm() is created -> defaultFormVals are loaded -> Form field are displayed -> User types vals -> React hook form stores vals -> User clicks submit -> zodResolver(problemSchema) allow to use zod schema -> Zod validates every field : Invalid -> Show error OR Valid -> onSubmit() executes
 
 Step 21: Create modules/problems/components/create-problem-form/form-header.tsx file to create form header component which will contain all header imp fields
 

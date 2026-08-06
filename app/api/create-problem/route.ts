@@ -62,6 +62,18 @@ export async function POST(request: NextRequest){
             const languageId = getJudge0LanguageId(language);
 
             // 2. Prepare judge0 submissions for all test cases
+            /* 
+                submisn = [
+                {
+                    souce_code:..,
+                    lang_id:63,
+                    stdin:'1 2',
+                    expected_output:'3'
+                },
+                {
+                ...},
+                {...}]
+            */
             const submissions = testCases.map(({input, output}) => ({
                 source_code: solutionCode,
                 language_id: languageId,
@@ -78,7 +90,7 @@ export async function POST(request: NextRequest){
             // 5. Poll(repeatitive GET req) judge0 untill all submissions are done
             const results = await pollBatchResults(tokens);
 
-            // 6. Validate each testcases -> if any failed: send error with testcase
+            // 6. Verify each testcases passed -> if any failed: send error with testcase
             for(let i=0; i<results.length; i++){
                 const result = results[i]
 

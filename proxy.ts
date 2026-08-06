@@ -20,3 +20,4 @@ export const config = {
 }
 
 // we use '/' inside isPublic route in proxy.ts to show homepage to evry user
+// createRouteMatcher() -> creates a fn that checks whether curr req url matches any pattern specified or it allow to specify pattern so that we can protect any specific route or make specific route public

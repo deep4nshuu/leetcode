@@ -31,6 +31,7 @@ model User {
   problems Problem[]
   submissions Submission[]
   solvedProblems ProblemSolved[]
+  playlists Playlist[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -66,6 +67,7 @@ model Problem {
 
   submissions Submission[]
   solvedBy ProblemSolved[]
+  problemsPlaylist ProblemInPlaylist[]
 }
 
 
@@ -124,15 +126,47 @@ model ProblemSolved {
 }
 
 
+model Playlist {
+  id String @id @default(cuid())
+  name String
+  description String?
+  userId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([name, userId])
+
+  problems ProblemInPlaylist[]
+}
+
+// Creating relatn of playlist with problem
+model ProblemInPlaylist {
+  id String @id @default(cuid())
+  playlistId String
+  problemId String
+
+  createdAt DateTime @default(now())
+
+  playlist Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+}
 
 
 
 
 
 
+
+// useFieldArray() -> to dynamically add/remove testcases
+// defaultFormVals -> initial state of form
+// zodResolver(problemSchema) -> bridge zod & react hook form so that submitting & validating form automatically uses zod schema
+// z.infer -> can infer form type directly from zod schema, ensuring form vals & validatn schema always stay in sync
+// enum -> it allows to assign those vals in var which are defined inside/using enum keyword
 // here userId -> id of the admin who created problem
 // user User @relatn()  -> userId is linked to the id field of the User model.
 // fields: [userId] → The foreign key in the current model is userId.
 // references: [id] → It points to the id field of the User model.
 // onDelete: Cascade → If a user is deleted, all related records (e.g., problems created by that user) are automatically deleted by the database.
 // @@unique([userId, problemId]) -> we use this to tell that one problem have one db entry for a user
+// cascade -> when we delete say playlist then there is no need for problem to stay -> so for that we use Cascade onDelete

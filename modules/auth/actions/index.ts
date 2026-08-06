@@ -13,6 +13,7 @@ export async function onBoardUser(){
 
         const {id, firstName, lastName, emailAddresses, imageUrl, username} = user;
 
+        // here user can login & logout multiple times, so we use upsert instead of create
         const newUser = await prisma.user.upsert({
             where:{
                 clerkId: id
@@ -74,6 +75,11 @@ export const getCurrentUserData = async() => {
         const data = await prisma.user.findUnique({
             where: {
                 clerkId: user.id
+            },
+            include: {
+                submissions: true,
+                solvedProblems: true,
+                playlists: true
             }
         })
 
